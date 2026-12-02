@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.1.0",
+  "skill": "svgmaker-vector-skill",
+  "scenario": "Multi-Color Sticker Sheet to Cricut Cut-Ready Layered SVG",
+  "tool": "https://svgmaker.org/png-to-svg",
+  "methodology": "https://svgmaker.org/methodology",
+  "input": {
+    "source": "mascot-sticker.png",
+    "maxLayers": 4,
+    "uniteOverlappingPaths": true
+  },
+  "expectedQaOutcome": {
+    "doubleCutPaths": 0,
+    "closedContours": true
+  }
+}

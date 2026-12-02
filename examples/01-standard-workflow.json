@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.1.0",
+  "skill": "svgmaker-vector-skill",
+  "scenario": "Raster Brand Logo PNG to Clean Figma & React SVG",
+  "tool": "https://svgmaker.org/png-to-svg",
+  "methodology": "https://svgmaker.org/methodology",
+  "input": {
+    "source": "startup-logo-512.png",
+    "colors": 3,
+    "target": "clean-bezier-svg",
+    "preserveViewBox": true
+  },
+  "expectedQaOutcome": {
+    "pathCount": "<= 15",
+    "sizeKb": "<= 6",
+    "embeddedRaster": false
+  }
+}

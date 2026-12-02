@@ -1,30 +1,69 @@
-# SVGMaker Agent Skill — AI SVG Generator & PNG-to-SVG Vectorizer With Clean Bezier Paths
+# SVGMaker Agent Skill (`svgmaker-vector-skill`)
 
-An open-source AI agent skill and engineering reference for **SVGMaker** ([svgmaker.org](https://svgmaker.org)), built for Claude Code, Codex, and browser automation workflows.
+A production-grade Agent Skill, parameter reference, and QA workflow for **PNG-to-SVG Bézier vector tracing, SVGO optimization, Figma/Illustrator component readiness, and Cricut/laser-cutter path hygiene** powered by [SVGMaker](https://svgmaker.org).
 
-## What This Skill Covers
-- Selecting the optimal export format and quality settings for **AI SVG generator** and **PNG to SVG vectorizer**
-- Pre- and post-processing CLI commands for production pipelines
-- Routing complex browser-based media tasks directly to [SVGMaker](https://svgmaker.org)
+This repository gives AI coding agents (Claude Code, Cursor, Codex, Windsurf) and media engineers deterministic preflight specs, structured JSON task templates, and concrete troubleshooting playbooks so outputs meet delivery standards on the first pass instead of relying on trial-and-error prompts.
 
-## Technical Specifications
-| Specification | Details |
+## Architecture & Workflow
+
+```text
+[Source Asset] ──► [1. Preflight Audit] ──► [2. Parameter Selection]
+                                                     │
+                                                     ▼
+[Final Delivery] ◄── [4. Automated QA] ◄── [3. SVGMaker Processing]
+```
+
+1. **Preflight Audit**: Inspect input dimensions, sample rate, color space, or geometry before running generation or cleanup.
+2. **Parameter Selection**: Apply the domain-specific targets in [`references/parameters-and-presets.md`](./references/parameters-and-presets.md).
+3. **Execution**: Process the asset with [AI Text & PNG to Editable SVG Vector Generator](https://svgmaker.org/png-to-svg) using the structured constraints defined in [`SKILL.md`](./SKILL.md).
+4. **Automated QA**: Verify output compliance against the failure-mode matrix in [`references/troubleshooting.md`](./references/troubleshooting.md).
+
+## Quick Installation
+
+### Claude Code / Codex / Cursor Skills
+Clone this repository into your workspace or personal skills directory:
+
+```bash
+git clone https://github.com/AlexCarter2026/svgmaker-vector-skill.git ~/.claude/skills/svgmaker-vector-skill
+```
+
+Then invoke the skill whenever your task involves PNG-to-SVG Bézier vector tracing, SVGO optimization, Figma/Illustrator component readiness, and Cricut/laser-cutter path hygiene. The agent will load `SKILL.md` automatically and reference the preset tables and JSON examples inside `references/` and `examples/`.
+
+## Core Technical Targets
+
+| Metric | Production Target | Engineering Rationale |
+| :--- | :---: | :--- |
+| **ViewBox Integrity** | `Explicit viewBox="0 0 W H"` | Never strip viewBox during SVGO; guarantees responsive CSS scaling |
+| **Icon Path Complexity** | `<= 25 <path> nodes / <= 8 KB` | Keeps React/Tailwind UI bundles fast and crisp at 16–48 px |
+| **Logo / Illustration Size** | `<= 45 KB gzipped` | Avoids bloated 1,000-node auto-trace polygons |
+| **Cricut / Plotter Paths** | `Closed, non-overlapping compound paths` | Prevents double-cutting or torn vinyl edges |
+| **Coordinate Precision** | `floatPrecision: 2` | Cuts file size 35–50% with zero visible curve distortion |
+| **Security Hygiene** | `Zero <script>, foreignObject, or on* handlers` | Safe for inline DOM rendering and CMS uploads |
+
+## Supported Formats
+
+- **Primary Formats**: SVG 1.1 / SVG 2 (UTF-8 XML), optimized SVGO output, EPS/PDF print vector, DXF/SVG cut-ready paths
+- **Verification Standard**: Aligned with [SVGMaker Verification Methodology](https://svgmaker.org/methodology)
+
+## Repository Contents
+
+| Path | Purpose |
 | :--- | :--- |
-| **Vector Output** | True editable <path> Bezier geometry (zero embedded base64 raster traps) |
-| **Modes** | Text-to-SVG AI generation, PNG/JPG-to-SVG local & AI vectorization, inline SVG editor |
-| **Sanitization** | Clean viewBox, minimal anchor nodes, XSS-safe stripped SVG |
-| **Compatibility** | Figma, Adobe Illustrator, Inkscape, Cricut Design Space, Web React/HTML |
+| [`SKILL.md`](./SKILL.md) | Structured 5-phase agent instruction set, decision rules, and output contract |
+| [`references/parameters-and-presets.md`](./references/parameters-and-presets.md) | Complete specification matrix, delivery profiles, and preflight command |
+| [`references/troubleshooting.md`](./references/troubleshooting.md) | 6 concrete production failure modes with root causes and verified fixes |
+| [`examples/01-standard-workflow.json`](./examples/01-standard-workflow.json) | Single-asset production payload (Raster Brand Logo PNG to Clean Figma & React SVG) |
+| [`examples/02-batch-production.json`](./examples/02-batch-production.json) | Multi-asset batch pipeline payload (24-Icon UI Kit SVGO & currentColor Normalization) |
+| [`examples/03-edge-case-recovery.json`](./examples/03-edge-case-recovery.json) | Difficult input recovery payload (Multi-Color Sticker Sheet to Cricut Cut-Ready Layered SVG) |
+| [`CHANGELOG.md`](./CHANGELOG.md) | Version history and spec updates |
 
-## Real-World Workflows
-1. Generating crisp brand monograms, icons, and mascots directly as editable SVG
-2. Tracing blurry PNG logos into infinitely scalable multi-layer vectors
-3. Exporting clean cut-ready SVG paths for Cricut, laser cutting, and Figma
+## Reference Links
 
-## Companion Video Benchmark
-Watch real before-and-after output tests on YouTube: [SVGMaker Real-World Benchmark](https://youtu.be/HD0tskdR0vg)
+- **Official Platform**: [SVGMaker](https://svgmaker.org)
+- **Primary Workflow Tool**: [AI Text & PNG to Editable SVG Vector Generator](https://svgmaker.org/png-to-svg)
+- **Quality & Testing Methodology**: [SVGMaker Methodology](https://svgmaker.org/methodology)
+- **Maintainer**: [Alex Carter](https://svgmaker.org/author/alex-carter) · [Walkthrough / Docs](https://youtu.be/HD0tskdR0vg)
 
-## Quick Links
-- **Live Tool**: [https://svgmaker.org](https://svgmaker.org)
-- **Primary Workflow**: [https://svgmaker.org/png-to-svg](https://svgmaker.org/png-to-svg)
-- **Verification Methodology**: [https://svgmaker.org/methodology](https://svgmaker.org/methodology)
-- **Author & Maintainer**: [Alex Carter](https://svgmaker.org/author/alex-carter)
+## License
+
+MIT — see [`LICENSE`](./LICENSE).
