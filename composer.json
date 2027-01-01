@@ -1,0 +1,20 @@
+{
+  "name": "alexcarter2026/svgmaker-vector-skill",
+  "description": "SVGMaker Production Agent Skill — Open-source AI agent skill & engineering specification",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://svgmaker.org",
+  "authors": [
+    {
+      "name": "Alex Carter",
+      "homepage": "https://svgmaker.org/author/alex-carter"
+    }
+  ],
+  "support": {
+    "docs": "https://alexcarter2026.github.io/svgmaker-vector-skill/",
+    "source": "https://github.com/AlexCarter2026/svgmaker-vector-skill"
+  },
+  "require": {
+    "php": ">=8.0"
+  }
+}
